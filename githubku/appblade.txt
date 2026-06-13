@@ -1,0 +1,114 @@
+
+## 1. Ketik struktur HTML dulu
+
+```blade
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title ?? 'TokoKita' }}</title>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+## 2. Tambahkan CSS di dalam `<head>`
+
+Ketik dulu tag ini sebelum `</head>`:
+
+```blade
+<style>
+
+</style>
+```
+
+Lalu isi CSS di dalamnya:
+
+```css
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+```
+
+## 3. Buat bagian header
+
+Ketik di dalam `<body>`:
+
+```blade
+<header class="header">
+    <nav class="navbar">
+        <a href="{{ route('home') }}" class="brand">TokoKita</a>
+
+        <div class="menu">
+            <a href="{{ route('home') }}">Beranda</a>
+            <a href="{{ route('home') }}#produk">Produk</a>
+            <a href="https://wa.me/6281234567890" target="_blank" class="btn-header">
+                Chat Admin
+            </a>
+        </div>
+    </nav>
+</header>
+```
+
+## 4. Tambahkan tempat isi halaman
+
+Letakkan setelah `</header>`:
+
+```blade
+@yield('content')
+```
+
+Bagian ini penting karena nanti isi halaman `home.blade.php` dan `detail.blade.php` akan masuk ke sini.
+
+## 5. Buat footer
+
+Ketik setelah `@yield('content')`:
+
+```blade
+<footer class="footer">
+    <p>© {{ date('Y') }} TokoKita - Website Ecommerce Laravel 10 + Filament</p>
+</footer>
+```
+
+## 6. Baru lengkapi CSS layout
+
+Setelah struktur HTML selesai, baru tambahkan CSS untuk:
+
+```text
+.header
+.navbar
+.brand
+.menu
+.btn-header
+.hero
+.container
+.grid
+.card
+.footer
+responsive
+```
+
+Urutan mengajarnya enak seperti ini:
+
+```text
+1. Struktur HTML
+2. Head dan title
+3. Style CSS dasar
+4. Header / navbar
+5. @yield content
+6. Footer
+7. CSS tampilan produk
+8. CSS detail produk
+9. CSS responsive HP
+```
+

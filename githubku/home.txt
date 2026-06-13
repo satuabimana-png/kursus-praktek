@@ -1,0 +1,391 @@
+BAB 8: Menampilkan Produk di Halaman Home
+
+Langkah 1 - Memanggil Layout Utama
+
+Ketik kode berikut:
+
+```blade
+@extends('layouts.app')
+```
+
+Penjelasan:
+
+* Menggunakan layout utama app.blade.php.
+* Header dan footer otomatis ditampilkan.
+* Halaman home hanya mengisi bagian kontennya saja.
+
+---
+
+Langkah 2 - Membuka Section Content
+
+Ketik:
+
+```blade
+@section('content')
+```
+
+Penjelasan:
+
+* Menandakan awal isi halaman home.
+* Isi halaman akan ditempatkan pada @yield('content').
+
+---
+
+Langkah 3 - Membuat Hero Section
+
+Ketik:
+
+```blade
+<section class="hero">
+    <h1>Belanja Mudah Langsung via WhatsApp</h1>
+    <p>Pilih produk favoritmu, klik tombol order, lalu langsung chat admin.</p>
+</section>
+```
+
+Penjelasan:
+
+* Hero adalah bagian paling atas halaman.
+* Digunakan untuk menampilkan judul dan deskripsi website.
+
+Hasil:
+
+Belanja Mudah Langsung via WhatsApp
+Pilih produk favoritmu, klik tombol order, lalu langsung chat admin.
+
+---
+
+Langkah 4 - Membuat Container Produk
+
+Ketik:
+
+```blade
+<main class="container" id="produk">
+
+</main>
+```
+
+Penjelasan:
+
+* Container digunakan sebagai pembungkus daftar produk.
+* id="produk" digunakan untuk navigasi menu Produk.
+
+---
+
+Langkah 5 - Membuat Judul Produk
+
+Di dalam container ketik:
+
+```blade
+<h2 class="section-title">
+    Produk Terbaru
+</h2>
+```
+
+Penjelasan:
+
+* Menampilkan judul bagian daftar produk.
+
+---
+
+Langkah 6 - Mengecek Apakah Produk Ada
+
+Ketik:
+
+```blade
+@if($products->count() > 0)
+
+@else
+
+@endif
+```
+
+Penjelasan:
+
+* Mengecek apakah database memiliki produk.
+* Jika ada produk tampilkan produk.
+* Jika kosong tampilkan pesan.
+
+---
+
+Langkah 7 - Membuat Grid Produk
+
+Di dalam bagian IF ketik:
+
+```blade
+<div class="grid">
+
+</div>
+```
+
+Penjelasan:
+
+* Grid digunakan untuk menyusun kartu produk.
+* Produk akan tampil berjajar.
+
+---
+
+Langkah 8 - Melakukan Perulangan Produk
+
+Di dalam grid ketik:
+
+```blade
+@foreach($products as $product)
+
+@endforeach
+```
+
+Penjelasan:
+
+* Mengambil seluruh produk dari database.
+* Produk ditampilkan satu per satu.
+
+Contoh:
+
+Produk 1
+Produk 2
+Produk 3
+Produk 4
+
+---
+
+Langkah 9 - Membuat Variabel WhatsApp
+
+Di dalam foreach ketik:
+
+```blade
+@php
+    $nomorWa = '6281234567890';
+
+    $pesan = 'Halo admin, saya mau pesan produk '
+        . $product->name .
+        ' dengan harga Rp '
+        . number_format($product->price, 0, ',', '.')
+        . '. Apakah masih tersedia?';
+
+    $linkWa = 'https://wa.me/' .
+        $nomorWa .
+        '?text=' .
+        urlencode($pesan);
+@endphp
+```
+
+Penjelasan:
+
+* Membuat nomor WhatsApp admin.
+* Membuat pesan otomatis.
+* Membuat link WhatsApp.
+
+---
+
+Langkah 10 - Membuat Card Produk
+
+Ketik:
+
+```blade
+<div class="card">
+
+</div>
+```
+
+Penjelasan:
+
+* Digunakan untuk membungkus satu produk.
+
+---
+
+Langkah 11 - Menampilkan Gambar Produk
+
+Ketik:
+
+```blade
+@if($product->image)
+
+    <img src="{{ asset('storage/' . $product->image) }}"
+         alt="{{ $product->name }}">
+
+@else
+
+    <img src="https://via.placeholder.com/600x400?text=Produk"
+         alt="Produk">
+
+@endif
+```
+
+Penjelasan:
+
+* Jika ada gambar tampilkan gambar produk.
+* Jika tidak ada tampilkan gambar placeholder.
+
+---
+
+Langkah 12 - Membuat Body Card
+
+Ketik:
+
+```blade
+<div class="card-body">
+
+</div>
+```
+
+Penjelasan:
+
+* Menampung informasi produk.
+
+---
+
+Langkah 13 - Menampilkan Nama Kategori
+
+Ketik:
+
+```blade
+<div class="category">
+    {{ $product->category->name }}
+</div>
+```
+
+Penjelasan:
+
+* Menampilkan kategori produk.
+
+Contoh:
+
+Elektronik
+Fashion
+Komputer
+
+---
+
+Langkah 14 - Menampilkan Nama Produk
+
+Ketik:
+
+```blade
+<h3>{{ $product->name }}</h3>
+```
+
+Penjelasan:
+
+* Menampilkan nama produk.
+
+---
+
+Langkah 15 - Menampilkan Harga Produk
+
+Ketik:
+
+```blade
+<div class="price">
+    Rp {{ number_format($product->price, 0, ',', '.') }}
+</div>
+```
+
+Penjelasan:
+
+* Menampilkan harga dalam format rupiah.
+
+Contoh:
+
+1200000
+
+Menjadi:
+
+Rp 1.200.000
+
+---
+
+Langkah 16 - Menampilkan Stok Produk
+
+Ketik:
+
+```blade
+<div class="stock">
+    Stok: {{ $product->stock }}
+</div>
+```
+
+Penjelasan:
+
+* Menampilkan jumlah stok.
+
+---
+
+Langkah 17 - Membuat Area Tombol
+
+Ketik:
+
+```blade
+<div class="button-group">
+
+</div>
+```
+
+---
+
+Langkah 18 - Membuat Tombol Detail
+
+Ketik:
+
+```blade
+<a href="{{ route('product.detail', $product->slug) }}"
+   class="btn btn-detail">
+    Detail
+</a>
+```
+
+Penjelasan:
+
+* Membuka halaman detail produk.
+
+---
+
+Langkah 19 - Membuat Tombol WhatsApp
+
+Ketik:
+
+```blade
+<a href="{{ $linkWa }}"
+   target="_blank"
+   class="btn btn-wa">
+    Order WA
+</a>
+```
+
+Penjelasan:
+
+* Membuka WhatsApp.
+* Mengirim pesan otomatis ke admin.
+
+---
+
+Langkah 20 - Menampilkan Pesan Jika Produk Kosong
+
+Pada bagian ELSE ketik:
+
+```blade
+<div class="empty">
+    <h3>Belum ada produk</h3>
+    <p>Silakan tambah produk dari halaman admin.</p>
+</div>
+```
+
+Penjelasan:
+
+* Ditampilkan jika belum ada data produk.
+
+---
+
+Langkah 21 - Menutup Section
+
+Ketik:
+
+```blade
+@endsection
+```
+
+Penjelasan:
+
+* Menandakan isi halaman home telah selesai.
+
+```
+```

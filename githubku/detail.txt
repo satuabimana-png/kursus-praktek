@@ -1,0 +1,360 @@
+Kalau untuk mengajar murid, buat urutannya seperti ini. Jadi murid ketik sedikit demi sedikit sambil melihat hasilnya.
+
+## Langkah 1 - Memanggil Layout Utama
+
+Ketik paling atas:
+
+```blade
+@extends('layouts.app')
+```
+
+**Penjelasan:**
+
+```text
+Menggunakan layout app.blade.php sebagai template utama.
+Header dan footer akan otomatis muncul.
+```
+
+---
+
+## Langkah 2 - Membuka Section Content
+
+Ketik:
+
+```blade
+@section('content')
+```
+
+**Penjelasan:**
+
+```text
+Semua isi halaman detail produk akan ditampilkan
+pada bagian @yield('content') yang ada di layout.
+```
+
+---
+
+## Langkah 3 - Membuat Variabel WhatsApp
+
+Ketik:
+
+```blade
+@php
+    $nomorWa = '6281234567890';
+
+    $pesan = 'Halo admin, saya tertarik dengan produk '
+        . $product->name .
+        ' harga Rp ' .
+        number_format($product->price, 0, ',', '.') .
+        '. Saya ingin order.';
+
+    $linkWa = 'https://wa.me/' . $nomorWa .
+        '?text=' . urlencode($pesan);
+@endphp
+```
+
+**Penjelasan:**
+
+```text
+Membuat nomor WhatsApp admin.
+Membuat pesan otomatis.
+Membuat link WhatsApp yang siap diklik pelanggan.
+```
+
+---
+
+## Langkah 4 - Membuat Container Halaman
+
+Ketik:
+
+```blade
+<main class="container">
+
+</main>
+```
+
+**Penjelasan:**
+
+```text
+Container digunakan sebagai pembungkus
+seluruh isi halaman detail produk.
+```
+
+---
+
+## Langkah 5 - Membuat Kartu Detail Produk
+
+Di dalam container ketik:
+
+```blade
+<div class="detail-card">
+
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Detail card digunakan untuk menampung
+gambar dan informasi produk.
+```
+
+---
+
+## Langkah 6 - Membuat Bagian Gambar Produk
+
+Di dalam detail-card ketik:
+
+```blade
+<div>
+
+</div>
+```
+
+Lalu isi:
+
+```blade
+@if($product->image)
+
+    <img
+        src="{{ asset('storage/' . $product->image) }}"
+        alt="{{ $product->name }}"
+        class="detail-image">
+
+@else
+
+    <img
+        src="https://via.placeholder.com/800x600?text=Produk"
+        alt="Produk"
+        class="detail-image">
+
+@endif
+```
+
+**Penjelasan:**
+
+```text
+Jika produk memiliki gambar,
+gambar dari database akan ditampilkan.
+
+Jika tidak ada gambar,
+placeholder akan ditampilkan.
+```
+
+---
+
+## Langkah 7 - Membuat Area Informasi Produk
+
+Setelah bagian gambar ketik:
+
+```blade
+<div class="detail-body">
+
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Tempat menampilkan nama produk,
+harga, stok dan deskripsi.
+```
+
+---
+
+## Langkah 8 - Menampilkan Nama Kategori
+
+Di dalam detail-body:
+
+```blade
+<div class="category">
+    Kategori: {{ $product->category->name }}
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Menampilkan nama kategori produk.
+```
+
+---
+
+## Langkah 9 - Menampilkan Nama Produk
+
+Ketik:
+
+```blade
+<h1>{{ $product->name }}</h1>
+```
+
+**Penjelasan:**
+
+```text
+Menampilkan nama produk sebagai judul utama.
+```
+
+---
+
+## Langkah 10 - Menampilkan Harga Produk
+
+Ketik:
+
+```blade
+<div class="detail-price">
+    Rp {{ number_format($product->price, 0, ',', '.') }}
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Menampilkan harga dengan format Rupiah.
+```
+
+Contoh:
+
+```text
+1200000
+```
+
+Menjadi:
+
+```text
+Rp 1.200.000
+```
+
+---
+
+## Langkah 11 - Menampilkan Stok Produk
+
+Ketik:
+
+```blade
+<div class="detail-stock">
+    Stok tersedia: {{ $product->stock }}
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Menampilkan jumlah stok yang tersedia.
+```
+
+---
+
+## Langkah 12 - Membuat Judul Deskripsi
+
+Ketik:
+
+```blade
+<h3>Deskripsi Produk</h3>
+```
+
+---
+
+## Langkah 13 - Menampilkan Deskripsi
+
+Ketik:
+
+```blade
+<div class="description">
+    {{ $product->description }}
+</div>
+```
+
+**Penjelasan:**
+
+```text
+Menampilkan deskripsi produk dari database.
+```
+
+---
+
+## Langkah 14 - Membuat Area Tombol
+
+Ketik:
+
+```blade
+<div class="button-group">
+
+</div>
+```
+
+---
+
+## Langkah 15 - Membuat Tombol Kembali
+
+Di dalam button-group:
+
+```blade
+<a href="{{ route('home') }}"
+   class="btn btn-back">
+    Kembali
+</a>
+```
+
+**Penjelasan:**
+
+```text
+Digunakan untuk kembali ke halaman home.
+```
+
+---
+
+## Langkah 16 - Membuat Tombol WhatsApp
+
+Ketik:
+
+```blade
+<a href="{{ $linkWa }}"
+   target="_blank"
+   class="btn btn-wa">
+    Order Sekarang via WhatsApp
+</a>
+```
+
+**Penjelasan:**
+
+```text
+Saat tombol diklik,
+WhatsApp akan terbuka dengan pesan otomatis.
+```
+
+---
+
+## Langkah 17 - Menutup Section
+
+Ketik paling bawah:
+
+```blade
+@endsection
+```
+
+**Penjelasan:**
+
+```text
+Menandakan isi section content telah selesai.
+```
+
+### Urutan Mengajar di Kelas
+
+```text
+1. @extends
+2. @section
+3. Variabel WhatsApp
+4. Container
+5. Detail Card
+6. Gambar Produk
+7. Informasi Produk
+8. Kategori
+9. Nama Produk
+10. Harga
+11. Stok
+12. Deskripsi
+13. Tombol Kembali
+14. Tombol WhatsApp
+15. @endsection
+```
+
